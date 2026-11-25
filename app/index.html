@@ -326,7 +326,43 @@ html,body{min-height:100%;}body{margin:0;color:var(--ink);font-family:'Nunito','
 @media(max-width:760px){.app-layout{display:flex;flex-direction:column;padding:10px;gap:10px}.sidebar{min-height:0;align-self:stretch;padding:10px 12px;border-radius:18px;display:block}.brand-mark{display:flex;align-items:center;gap:8px;text-align:left;padding:0 0 8px}.brand-spark{font-size:19px}.brand{font-size:18px}.brand-mark .subtitle{margin-left:auto}.sidebar .profile{display:none}.sidebar-divider{display:none}.side-nav{display:flex;overflow:auto;gap:5px;padding-bottom:2px}.nav-item{white-space:nowrap;width:auto;flex:0 0 auto;padding:8px 10px;font-size:11px}.nav-item>span{font-size:15px;width:auto}.nav-item i{display:none}.sidebar-bottom{display:none}.topline{grid-template-columns:1fr 1fr;gap:8px}.date-card,.level-card{padding:9px 10px;min-height:66px;gap:8px}.date-card strong,.level-card strong{font-size:13px}.date-card small,.level-card small{font-size:9px}.date-icon,.level-star{font-size:22px}.daily-progress-card{gap:7px;padding:9px 10px;flex-wrap:wrap}.daily-progress-card strong{font-size:12px}.daily-track{order:4;flex-basis:100%}.daily-progress-card> b{font-size:10px}.content .panel{padding:13px;border-radius:18px}.right-rail{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0}.wallet-stack{grid-column:1/-1}.pet-card{min-height:185px}.mini-stats{grid-column:1/-1}.savingsBar{grid-column:1/-1}.formrow{grid-template-columns:minmax(0,1fr) 65px}.formrow .btn{grid-column:1/-1}}
 @media(max-width:430px){.topline{grid-template-columns:1fr}.daily-progress-card{flex-wrap:wrap}.right-rail{grid-template-columns:1fr}.wallet-stack{grid-template-columns:1fr 1fr}.mood-options button{width:42px;height:42px}.pet-card{min-height:210px}.monthgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.nav-item,.mood-options button{transition:none}}
-</style></style></head><body><dialog id="editDialog" class="editDialog"><form id="editForm" method="dialog"><h2 id="editDialogTitle" class="heading">Редактирование</h2><div id="editFields" class="editFields"></div><div class="editDialogActions"><button type="button" class="btn" id="editDialogCancel">ОТМЕНА</button><button type="submit" class="btn primary">СОХРАНИТЬ</button></div></form></dialog><dialog id="achievementDialog" class="achievement-dialog"><h2>Новое достижение!</h2><div class="achievement-pop-icon"><img id="achievementPopIcon" alt=""></div><strong id="achievementPopTitle"></strong><p id="achievementPopCondition"></p><button type="button" class="btn primary" id="achievementClose">УРА!</button></dialog>
+</style></style>
+<style id="life-rpg-art-assets">
+/* Illustrated atmosphere and companion assets */
+body{
+  background-color:#e9d8ed;
+  background-image:linear-gradient(180deg,rgba(244,230,245,.30),rgba(226,205,231,.42)),url("assets/room-scene.svg");
+  background-position:center center;
+  background-size:cover;
+  background-attachment:fixed;
+}
+.window{background:rgba(250,245,251,.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.app-layout{background:rgba(246,238,249,.42)}
+.sidebar,.workspace,.right-rail{min-width:0}
+.sidebar{background:rgba(255,249,253,.76);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.workspace{background:rgba(255,250,253,.30);border-radius:24px}
+.content .panel,.glass-card,.date-card,.level-card,.daily-progress-card,.wallet-pill,.savingsBar{
+  background:rgba(255,250,254,.78);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-color:rgba(255,255,255,.82);
+  box-shadow:0 12px 30px rgba(87,58,111,.10),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.pet-card{min-height:250px;background:linear-gradient(145deg,rgba(255,248,252,.86),rgba(230,216,244,.82))}
+.pet-art{right:3px;bottom:0;width:180px;height:176px;font-size:0;display:grid;place-items:end center;opacity:1;transform:none;filter:drop-shadow(0 10px 12px rgba(74,49,93,.20))}
+.pet-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.pet-hearts{color:#e68db5;text-shadow:0 2px 8px #fff}
+.brand-mark{position:relative}
+.brand-mark:after{content:"";position:absolute;right:5px;top:48px;width:112px;height:34px;background:url("assets/decor-stickers.svg") center/contain no-repeat;opacity:.82;pointer-events:none}
+.hero{background-image:linear-gradient(90deg,rgba(139,100,159,.16),rgba(236,177,204,.18)),url("assets/room-scene.svg");background-size:cover;background-position:center 42%}
+.heroTitle,.heroHint{text-shadow:0 2px 9px rgba(70,43,91,.55)}
+@media(max-width:760px){
+ body{background-attachment:scroll;background-position:center top}
+ .window{background:rgba(250,245,251,.88)}
+ .pet-art{width:160px;height:160px}
+ .brand-mark:after{right:0;top:24px;width:84px}
+}
+</style>
+</head><body><dialog id="editDialog" class="editDialog"><form id="editForm" method="dialog"><h2 id="editDialogTitle" class="heading">Редактирование</h2><div id="editFields" class="editFields"></div><div class="editDialogActions"><button type="button" class="btn" id="editDialogCancel">ОТМЕНА</button><button type="submit" class="btn primary">СОХРАНИТЬ</button></div></form></dialog><dialog id="achievementDialog" class="achievement-dialog"><h2>Новое достижение!</h2><div class="achievement-pop-icon"><img id="achievementPopIcon" alt=""></div><strong id="achievementPopTitle"></strong><p id="achievementPopCondition"></p><button type="button" class="btn primary" id="achievementClose">УРА!</button></dialog>
 <main class="shell"><div class="window"><div class="app-layout">
 <aside class="sidebar">
   <div class="brand-mark"><span class="brand-spark">✦</span><div class="brand">LIFE RPG</div><div class="subtitle">Покори. Развивайся. Живи ♡</div></div>
@@ -375,7 +411,7 @@ html,body{min-height:100%;}body{margin:0;color:var(--ink);font-family:'Nunito','
   </div>
   <section class="glass-card mood-card"><div class="rail-heading"><span>☻</span><b>Настроение сегодня</b><span class="help-dot">?</span></div><div class="mood-options" id="moodOptions"><button data-mood="great" aria-label="Отличное">😄</button><button data-mood="good" aria-label="Хорошее">🙂</button><button data-mood="okay" aria-label="Нормальное">😐</button><button data-mood="low" aria-label="Грустное">🙁</button><button data-mood="bad" aria-label="Плохое">😣</button></div></section>
   <section class="glass-card quest-card"><div class="rail-heading"><span>☆</span><b>Ежедневный квест</b><small>◷ сегодня</small></div><strong>Выполнить 3 задачи</strong><div class="quest-progress"><div class="quest-track"><i id="questFill"></i></div><b id="questCount">0 / 3</b><span>🎁 +30 XP</span></div></section>
-  <section class="glass-card pet-card"><div class="pet-top"><span class="pet-paw">✿</span><b>Снежок ♀</b><small>Уровень <span id="petLevel">1</span></small></div><div class="pet-hearts">♡ ♡ ♡</div><div class="pet-message">Отличная работа! 💗</div><div class="pet-art" aria-hidden="true">🐈</div><div class="pet-caption">Твой верный компаньон</div></section>
+  <section class="glass-card pet-card"><div class="pet-top"><span class="pet-paw">✿</span><b>Снежок ♀</b><small>Уровень <span id="petLevel">1</span></small></div><div class="pet-hearts">♡ ♡ ♡</div><div class="pet-message">Отличная работа! 💗</div><div class="pet-art" aria-hidden="true"><img src="assets/snow-cat.svg" alt=""></div><div class="pet-caption">Твой верный компаньон</div></section>
   
   <div class="savingsBar" id="savingsBar"><div><div class="goalTitle">♡ НА ЧТО КОПЛЮ</div><div id="savingsProgress" class="goalMeta">Цель пока не выбрана.</div></div><div class="goalActions"><select id="savingsReward" class="hidden" aria-label="Выбрать приз для накопления"></select><button class="btn small" id="editSavings">РЕДАКТИРОВАТЬ</button></div></div>
 </aside>
