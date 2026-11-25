@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4dce9"><title>LIFE RPG</title><link rel="manifest" href="manifest.webmanifest">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap');
+:root{--pink:#f18db9;--hot:#df6f9f;--pale:#ffeaf3;--light:#fffafd;--purple:#c7a1d9;--ink:#925873;--muted:#b77d98;--line:#efaac8;--shadow:#d66d9d44}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'Nunito',sans-serif;font-size:14px;background-color:#ffd4e6;background-image:radial-gradient(ellipse at center,#fff 0 2px,transparent 2.5px),radial-gradient(ellipse at center,#fff8fb 0 2px,transparent 2.5px);background-size:34px 34px,34px 34px;background-position:0 0,17px 17px}
+.shell{max-width:850px;margin:38px auto;padding:0 16px 45px}.window{border:6px solid #fff;border-radius:22px;box-shadow:0 0 0 3px #ed9fc1, inset 0 0 0 2px #fff, 0 10px 30px #c96e9840;background:#fff7fb;overflow:hidden;position:relative}.titlebar{display:none}.content{padding:0 24px 22px}.hero{height:170px;margin:0 -24px 12px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(120deg,#ed8eb5,#f7bfd5 45%,#df8eb3)}.heroTitle{display:none;z-index:1;font-family:'Quicksand',sans-serif;font-weight:900;font-size:clamp(25px,5vw,42px);letter-spacing:3px;color:white;text-shadow:2px 3px 0 #d783a8,0 0 12px #fff;border:2px solid #fff9;border-radius:14px;padding:8px 22px;background:#d986aa55;transform:rotate(-2deg)}
+.hero.has-image{background-size:cover;background-position:var(--header-position,50% 50%);cursor:grab;touch-action:none;user-select:none}.hero.has-image.is-dragging{cursor:grabbing}.hero.has-image.is-locked{cursor:default;touch-action:auto}.hero .headerTools{position:absolute;z-index:2;right:12px;bottom:10px;display:flex;align-items:center;gap:6px}.hero .headerTools .btn{background:#fffE;border-color:#fff;color:#b85f87}.headerLock{width:25px;height:25px;padding:0;border:1px solid #fff9;border-radius:50%;background:#fff8;color:#a85e80;font:700 14px 'Nunito',sans-serif;opacity:.38;cursor:pointer;box-shadow:none;transition:opacity .15s,transform .15s}.headerLock:hover,.headerLock:focus-visible{opacity:.95;transform:scale(1.06);outline:none}.headerLock.is-locked{opacity:.55}.heroHint{position:absolute;z-index:1;color:#fff;font-weight:800;font-size:15px;text-shadow:0 2px 5px #9d5578;text-align:center;padding:12px}.profileEdit{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.profileEdit button.editQuiet{all:unset;display:inline-block;cursor:pointer;padding:0!important;margin:0 2px;color:#d7aabd!important;font:500 9px/1.2 'Nunito',sans-serif!important;letter-spacing:.1px;opacity:.62;white-space:nowrap;text-shadow:none!important;box-shadow:none!important;background:transparent!important;border:0!important;transition:color .15s,opacity .15s}.profileEdit button.editQuiet:hover{color:#bd819b!important;opacity:.9;text-decoration:underline;transform:none!important;background:transparent!important}.profileName{font-size:17px}.profileBioText{margin-top:8px;line-height:1.5;overflow-wrap:anywhere}.brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}.brand{font-family:'Quicksand',sans-serif;font-weight:900;font-size:20px;color:#d477a0;line-height:1.4}.subtitle{font-size:13px;color:#b8899e}.xp{font-size:15px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:7px 12px;box-shadow:2px 3px 0 #edc6d7;white-space:nowrap}
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 18px;padding:10px 0;border-top:2px dotted #e8a8c2;border-bottom:2px dotted #e8a8c2}.tab,.btn{border:2px solid #edbad0;border-radius:12px;background:#fffafd;color:#ad6c89;padding:8px 12px;box-shadow:0 3px 0 #f2d2df;font:700 13px 'Nunito',sans-serif;cursor:pointer;transition:.15s}.tab:hover,.btn:hover{transform:translateY(-1px);background:#fff0f6}.tab.active,.btn.primary{background:#e994b8;color:white;border-color:#e994b8}.btn.small{padding:5px 9px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}.panel{background:#fff;border:2px solid #f2c9da;border-radius:16px;box-shadow:0 4px 0 #f7e0e9;padding:16px;margin:10px 0}.heading{font-family:'Quicksand',sans-serif;font-size:14px;font-weight:900;color:#ce759b;margin:0 0 12px;line-height:1.6}.row{display:flex;gap:8px;align-items:center}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}.input,select{border:2px solid #f0c6d7;border-radius:10px;background:#fff;color:#98627c;padding:9px 10px;min-width:0;width:100%;font:600 13px 'Nunito',sans-serif;outline:none}.input:focus,select:focus{border-color:#d88eae}.muted{font-size:12px;color:#b88da1}.weeknav{display:flex;align-items:center;gap:8px}.weeknav strong{font-size:16px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0}.day{border:2px solid #f0c6d7;border-radius:10px;background:#fff8fb;padding:8px 3px;text-align:center;cursor:pointer;color:#a86b88;min-width:0}.day.active{background:#e994b8;color:white;border-color:#df82aa}.day .num{display:block;font-size:15px;font-weight:800}.day{padding:5px 2px}.day .dow{font-size:10px}.day .dow{font-size:11px}.day .mark{height:6px;width:6px;border-radius:50%;background:#c38ae8;margin:4px auto 0}.task{display:flex;gap:9px;align-items:center;border-bottom:1px dashed #f0d1df;padding:9px 2px}.task input{accent-color:#d96da2;width:17px;height:17px}.task.done .taskname{text-decoration:line-through;color:#c39bad}.taskname{flex:1;min-width:0;overflow-wrap:anywhere}.points{color:#bc6590;white-space:nowrap}.formrow{display:grid;grid-template-columns:1fr 78px auto;gap:7px;margin-top:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #f0d1df}.item:last-child{border:0}.grow{flex:1;min-width:0}.pill{font-size:11px;background:#fce8f0;padding:4px 8px;border:1px solid #efbfd2;border-radius:20px;white-space:nowrap}.monthgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.month{background:#fff9fc;border:2px solid #efc5d7;border-radius:12px;padding:10px}.monthname{color:#d06499;margin-bottom:7px;font-weight:800}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.cal button{border:0;border-radius:5px;background:#fff1f7;color:#a65c81;font:13px 'Nunito';padding:5px 0;cursor:pointer}.cal button.selected{background:#d879a7;color:white}.cal button.has:after{content:'♥';font-size:8px;display:block;color:#c38ae8}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#fff7fb;border:2px solid #efbad1;border-radius:12px;padding:8px 12px;flex:1;min-width:90px}.stat b{display:block;color:#d35e98;font-size:21px}.stat span{font-size:11px;color:#b87e9a}.hidden{display:none!important}.footer{text-align:center;color:#d18aaa;font-size:11px;margin-top:18px;letter-spacing:1px}.profile{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;background:#fff;border:2px solid #f2c9da;border-radius:16px;padding:12px;margin:12px 0}.avatarWrap{text-align:center}.avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid #f4c7d9;background:#fff0f6;display:block;margin:0 auto 7px}.avatarPlaceholder{font-size:43px;line-height:96px;color:#df91b1}.profileInfo{min-width:0}.profileInfo .input{margin:4px 0}.profileName{font-weight:900;color:#d477a0;font-size:16px}.catNote{color:#d58baa;font-size:12px}.pager{display:flex;justify-content:center;align-items:center;gap:12px;padding:10px 0 2px}.pager button{width:34px;height:30px;border-radius:10px;border:2px solid #efbfd2;background:#fff5fa;color:#c26f94;font-weight:900;cursor:pointer}.pager button:disabled{opacity:.3;cursor:default}.pager span{font-size:12px;color:#b7859b;min-width:65px;text-align:center}.catdecor{color:#d88eae;font-size:17px;margin-left:5px}.savingsPanel{background:#fff8fb;border:1px dashed #e8b5cb;border-radius:12px;padding:12px;margin:12px 0}.editQuiet{border:0!important;background:transparent!important;box-shadow:none!important;color:#fff!important;padding:1px 3px!important;font-size:11px!important;font-weight:600!important;opacity:.72}.editQuiet:hover{opacity:1!important;text-decoration:underline;transform:none!important}.savingsBar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:2px solid #f2c9da;border-radius:14px;padding:10px 13px;margin:10px 0}.savingsBar .goalTitle{font-weight:900;color:#ce759b}.savingsBar .goalMeta{font-size:12px;color:#b88da1}.savingsBar .goalActions{display:flex;align-items:center;gap:7px}.savingsBar select{max-width:220px}.bankGrid{display:grid;grid-template-columns:1.35fr .85fr;gap:12px}.bankGrid>.panel{min-width:0}.savingsBar .progressTrack{margin:6px 0 3px}@media(max-width:720px){.bankGrid{grid-template-columns:1fr}.savingsBar{grid-template-columns:1fr}.savingsBar .goalActions{justify-content:space-between}.savingsBar select{max-width:none}}.progressTrack{height:8px;background:#f8dce8;border-radius:20px;overflow:hidden;margin:8px 0 4px}.progressFill{height:100%;background:#e994b8;border-radius:20px;transition:width .2s}
+@media(max-width:720px){.content{padding:0 14px 18px}.hero{margin:0 -14px 10px;height:130px}.grid2{grid-template-columns:1fr}.monthgrid{grid-template-columns:repeat(2,1fr)}.formrow{grid-template-columns:1fr 70px}.formrow .btn{grid-column:1/-1}.days{gap:3px}.day{padding:7px 1px}.day .dow{font-size:10px}.brandrow{align-items:flex-start;flex-wrap:wrap}.shell{padding:0 9px 30px;margin:15px auto}.profile{grid-template-columns:112px 1fr}.avatar{width:88px;height:88px}.avatarPlaceholder{line-height:80px}.tabs{gap:5px}.tab{padding:7px 9px}}
+@media(max-width:420px){.monthgrid{grid-template-columns:1fr}.xp{font-size:13px;padding:5px 8px}.heading{font-size:13px}.profile{grid-template-columns:1fr;text-align:center}.profileInfo{text-align:left}.heroTitle{font-size:23px}}
+
+.editDialog{width:min(440px,calc(100% - 32px));max-width:440px;border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--light);color:var(--ink);box-shadow:0 18px 60px #0006}
+.editDialog::backdrop{background:#09091099;backdrop-filter:blur(3px)}
+.editDialog form{display:grid;gap:14px}.editFields{display:grid;gap:12px}.editField{display:grid;gap:6px;font-size:13px;font-weight:700}.editField .input{width:100%;box-sizing:border-box;padding:10px}
+.editDialogActions{display:flex;justify-content:flex-end;gap:9px;margin-top:6px}
+
+.achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.achievement-card{min-width:0;background:#fffafd;border:2px solid #f2c9da;border-radius:16px;padding:12px;text-align:center;box-shadow:0 3px 0 #f7e0e9;display:flex;flex-direction:column;align-items:center;gap:7px}
+.achievement-card.unlocked{background:linear-gradient(155deg,#fff,#fff3f8);border-color:#e9a0c0}
+.achievement-art{width:112px;height:112px;border-radius:22px;background:linear-gradient(145deg,#ffeaf3,#f8d3e4);border:2px solid #fff;box-shadow:0 2px 8px #d88eae33;overflow:hidden;display:grid;place-items:center}
+.achievement-art img{width:100%;height:100%;object-fit:contain;display:block}
+.achievement-card.locked .achievement-art img{filter:brightness(0) saturate(100%) opacity(.28)}
+.achievement-card.unlocked .achievement-art{box-shadow:0 0 0 2px #f3c4d8,0 4px 12px #d88eae44}
+.achievement-name{font-weight:900;color:#c86e97;line-height:1.25}
+.achievement-condition{font-size:11px;color:#a77b8f;line-height:1.4;min-height:31px}
+.achievement-meta{font-size:10px;color:#c18aa2}
+.achievement-track{width:100%;height:6px;background:#f8dce8;border-radius:20px;overflow:hidden}
+.achievement-track span{height:100%;display:block;background:linear-gradient(90deg,#e994b8,#c9a0db);border-radius:20px;transition:width .25s}
+.achievement-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.achievement-dialog{width:min(360px,calc(100% - 30px));border:2px solid #f0bdd2;border-radius:22px;padding:22px;background:#fff9fc;color:#925873;text-align:center;box-shadow:0 20px 70px #0005}
+.achievement-dialog::backdrop{background:#21121b88;backdrop-filter:blur(3px)}
+.achievement-dialog h2{margin:0 0 5px;color:#cf719b;font:900 18px 'Quicksand',sans-serif}
+.achievement-dialog .achievement-pop-icon{width:150px;height:150px;margin:8px auto 12px;animation:achievementPop .55s cubic-bezier(.2,1.4,.4,1) both}
+.achievement-dialog .achievement-pop-icon img{width:100%;height:100%}
+.achievement-dialog p{margin:0 0 16px;font-size:13px}
+@keyframes achievementPop{0%{transform:scale(.45) rotate(-12deg);opacity:0}70%{transform:scale(1.08) rotate(4deg)}100%{transform:scale(1);opacity:1}}
+@media(max-width:420px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.achievement-card{padding:9px 6px}.achievement-art{width:94px;height:94px}.achievement-name{font-size:12px}.achievement-condition{font-size:10px}}
+
+/* LIFE RPG 2.0 — foundational design system */
+:root{
+  color-scheme:light;
+  --pink:#E58BB4;
+  --hot:#B96D91;
+  --pale:#FFF0F6;
+  --light:#FFF9FC;
+  --purple:#B99BCB;
+  --ink:#80566D;
+  --muted:#8F7181;
+  --line:#F5DCE8;
+  --shadow:0 8px 24px rgba(128,86,109,.07);
+  --success:#548A70;
+  --warning:#A77B42;
+  --danger:#B85E70;
+  --info:#6689A8;
+  --surface:#FFF9FC;
+  --surface-soft:#FFF0F6;
+  --radius-sm:10px;
+  --radius-md:15px;
+  --radius-lg:20px;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+}
+html{scroll-behavior:smooth}
+body{
+  color:var(--ink);
+  background-color:#F9DDE9;
+  background-image:
+    radial-gradient(circle at center,rgba(255,255,255,.78) 0 1.5px,transparent 2px),
+    radial-gradient(circle at center,rgba(255,249,252,.72) 0 1.5px,transparent 2px);
+  background-size:36px 36px,36px 36px;
+  font-size:15px;
+  line-height:1.5;
+}
+.shell{max-width:1100px;width:min(94%,1100px);margin:26px auto;padding:0 0 42px}
+.window{
+  border:1px solid rgba(229,139,180,.45);
+  border-radius:24px;
+  box-shadow:0 14px 42px rgba(128,86,109,.11);
+  background:var(--light);
+}
+.content{padding:0 28px 28px}
+.hero{height:140px;margin:0 -28px 16px}
+.brand{color:var(--hot);font-size:21px}
+.subtitle,.muted{color:var(--muted)}
+.muted{font-size:13px;line-height:1.5}
+.xp{
+  color:var(--ink);border:1px solid #EFC8DA;border-radius:13px;
+  box-shadow:0 3px 10px rgba(128,86,109,.06);font-weight:800;
+}
+.tabs{
+  position:relative;z-index:3;
+  justify-content:flex-start;gap:8px;
+  margin:16px 0 20px;padding:12px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.tab,.btn{
+  min-height:38px;
+  border:1px solid #EBC8D9;
+  border-radius:11px;
+  background:#fff;
+  color:var(--hot);
+  padding:8px 14px;
+  box-shadow:0 2px 5px rgba(128,86,109,.045);
+  font-size:13px;font-weight:800;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+.tab:hover,.btn:hover{
+  transform:translateY(-1px);
+  background:#FFF0F6;border-color:#E7A9C6;
+  box-shadow:0 4px 10px rgba(128,86,109,.08);
+}
+.tab.active,.btn.primary{
+  background:var(--pink);border-color:var(--pink);color:#fff;
+  box-shadow:0 3px 8px rgba(185,109,145,.2);
+}
+.btn.small{min-height:32px;padding:6px 10px;font-size:12px}
+.btn:active,.tab:active{transform:translateY(0) scale(.98)}
+.btn:disabled,.tab:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
+.panel,.profile{
+  background:var(--surface);
+  border:1px solid #F0D8E4;
+  border-radius:var(--radius-md);
+  box-shadow:var(--shadow);
+}
+.panel{padding:18px;margin:12px 0}
+.heading{
+  color:var(--hot);font-size:17px;line-height:1.35;
+  letter-spacing:.01em;margin:0 0 12px;
+}
+.input,select{
+  min-height:40px;
+  border:1px solid #E9C9D9;border-radius:10px;
+  color:var(--ink);background:#fff;
+  padding:9px 12px;font-size:14px;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.input:focus,select:focus{
+  border-color:var(--pink);
+  box-shadow:0 0 0 3px rgba(229,139,180,.16);
+  outline:none;
+}
+.profile{padding:14px;margin:14px 0}
+.avatar{border-color:#F1D2E0}
+.days{gap:8px}
+.day{
+  min-height:62px;padding:8px 4px;
+  border:1px solid #EED4E1;border-radius:12px;
+  background:#fff;color:var(--ink);
+  transition:background-color .15s,border-color .15s,transform .15s;
+}
+.day:hover{border-color:#E5A8C4;transform:translateY(-1px)}
+.day.active{background:var(--pink);border-color:var(--pink);color:#fff}
+.day .dow{font-size:11px;font-weight:700}
+.day .num{font-size:17px}
+.task{gap:12px;padding:12px 5px;border-bottom:1px solid #F3E3EA}
+.task input{width:19px;height:19px;flex:0 0 auto}
+.taskname{font-size:14px;line-height:1.45}
+.task.done .taskname{color:#9A8791}
+.points{color:var(--hot);font-weight:800;font-size:13px}
+.formrow{gap:9px;margin-top:16px}
+.stats{gap:12px;margin-top:14px}
+.stat{
+  background:#fff;border:1px solid #F0D8E4;border-radius:13px;
+  box-shadow:0 3px 10px rgba(128,86,109,.045);padding:12px 14px;
+}
+.stat b{color:var(--hot);font-size:23px}
+.stat span{color:var(--muted);font-size:12px}
+.item{padding:11px 2px;border-bottom:1px solid #F3E3EA}
+.pill{background:#FFF0F6;border:1px solid #F0D2E1;color:#98627D;font-size:12px}
+.month{background:#fff;border:1px solid #F0D8E4;border-radius:13px}
+.monthname{color:var(--hot)}
+.cal button{background:#FFF0F6;color:var(--ink);min-height:30px}
+.cal button.selected{background:var(--pink);color:#fff}
+.savingsBar{background:#fff;border:1px solid #F0D8E4;border-radius:var(--radius-md);box-shadow:var(--shadow);padding:14px 16px}
+.savingsBar .goalTitle{color:var(--hot);font-size:13px;letter-spacing:.02em}
+.progressTrack{height:9px;background:#F6E5ED}
+.progressFill{background:linear-gradient(90deg,#E58BB4,#C69ACB)}
+.achievement-card{border:1px solid #F0D8E4;box-shadow:0 4px 14px rgba(128,86,109,.06);border-radius:16px}
+.achievement-card.unlocked{border-color:#E8B2CB}
+.editQuiet{color:var(--hot)!important;opacity:.82}
+button:focus-visible,label.btn:focus-visible,[role="button"]:focus-visible{
+  outline:3px solid rgba(185,109,145,.38);outline-offset:2px;
+}
+button,select,input{font-family:'Nunito',sans-serif}
+.footer{color:#9B7187;letter-spacing:.06em}
+@media(min-width:1000px){
+  .bankGrid{grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);gap:16px}
+  .grid2{gap:16px}
+  .monthgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+}
+@media(max-width:720px){
+  .shell{width:96%;margin:12px auto;padding-bottom:24px}
+  .content{padding:0 14px 20px}
+  .hero{height:120px;margin:0 -14px 12px}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px 0}
+  .tab{min-width:0;padding:8px 5px;font-size:12px;white-space:nowrap}
+  .panel{padding:14px}
+  .days{gap:4px}
+  .day{min-height:56px;padding:6px 1px}
+  .day .dow{font-size:10px}
+  .day .num{font-size:15px}
+  .stats{gap:8px}
+  .stat{min-width:calc(33.333% - 8px);padding:9px}
+}
+@media(max-width:420px){
+  body{font-size:14px}
+  .shell{width:100%;padding:0 8px 22px;margin:8px auto}
+  .window{border-radius:18px}
+  .content{padding:0 10px 16px}
+  .hero{height:108px;margin:0 -10px 10px}
+  .brand{font-size:18px}
+  .tab{font-size:11px;min-height:36px}
+  .heading{font-size:16px}
+  .panel{padding:12px}
+  .monthgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .month{padding:8px}
+  .cal button{font-size:12px;padding:4px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* LIFE RPG 2.0 — interaction and data overview components */
+.day.today:not(.active){border-color:#D78DAF;box-shadow:inset 0 0 0 1px #D78DAF}
+.day-summary{background:#FFF5F9;border:1px solid #F2DCE7;border-radius:12px;padding:11px 13px;margin:12px 0 6px}
+.day-summary-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.day-summary-top b{color:var(--ink);font-size:13px}
+.day-summary .progressTrack{margin:8px 0 0}
+.bankTools{display:grid;grid-template-columns:minmax(140px,1.2fr) minmax(120px,.8fr) minmax(140px,.9fr);gap:8px;margin-top:12px}
+.bankTools .input,.bankTools select{min-width:0}
+.year-stats{margin:14px 0 18px}
+.cal .cal-weekday{display:block;text-align:center;color:#98758A;font-size:11px;font-weight:800;padding:4px 0}
+.cal button.has:after{content:'•';font-size:14px;line-height:8px;display:block;color:#B96D91}
+.cal button.today:not(.selected){outline:1px solid #D78DAF;outline-offset:-2px;font-weight:900}
+.icon-action{min-width:32px;padding:5px 8px}
+@media(max-width:720px){.bankTools{grid-template-columns:1fr 1fr}.bankTools .input{grid-column:1/-1}}
+@media(max-width:420px){.bankTools{grid-template-columns:1fr}.day-summary-top{font-size:11px}}
+
+
+/* LIFE RPG 2.0 — rewards and settings details */
+.reward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.reward-card{
+ min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;
+ gap:7px;padding:15px 12px;background:#FFFCFE;border:1px solid #F0D8E4;
+ border-radius:15px;box-shadow:0 4px 12px rgba(128,86,109,.055);
+}
+.reward-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#FFF0F6;font-size:24px}
+.reward-card-name{font-size:15px;font-weight:900;color:var(--ink);overflow-wrap:anywhere}
+.reward-cost{font-weight:900;color:var(--hot);font-size:14px}
+.reward-availability{font-size:12px;color:var(--muted);min-height:18px}
+.reward-actions{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;width:100%;margin-top:4px}
+.reward-actions .btn.primary{min-width:92px}
+.reward-empty{grid-column:1/-1;padding:14px 0}
+.technical-details{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.technical-details summary{cursor:pointer;font-weight:800;color:var(--hot);width:max-content;max-width:100%;padding:4px 0}
+.technical-details #cloudUserIdStatus{overflow-wrap:anywhere;margin-top:8px}
+@media(max-width:720px){.reward-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.reward-card{padding:12px 8px}}
+@media(max-width:420px){.reward-grid{grid-template-columns:1fr}.reward-card{display:grid;grid-template-columns:44px minmax(0,1fr);text-align:left;align-items:center}.reward-icon{grid-row:1/4;width:40px;height:40px}.reward-actions{grid-column:1/-1;justify-content:flex-end}.reward-availability{min-height:0}}
+
+
+/* LIFE RPG 2.0 — feedback, settings and profile affordances */
+.profileEdit button.editQuiet{
+ all:unset;display:inline-flex;align-items:center;cursor:pointer;
+ padding:4px 7px!important;margin:0 2px;color:#9B5D7A!important;
+ font:700 11px/1.3 'Nunito',sans-serif!important;letter-spacing:0;
+ opacity:.9;white-space:nowrap;border-radius:7px;
+}
+.profileEdit button.editQuiet:hover{background:#FFF0F6!important;color:#80566D!important;text-decoration:none}
+.settings-actions{flex-wrap:wrap;margin-top:12px}
+.about-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.about-row:last-of-type{border-bottom:0}
+.about-row span{color:var(--muted)}
+.about-row b{color:var(--ink);text-align:right}
+.toast-region{position:fixed;z-index:1000;right:22px;bottom:22px;display:grid;gap:8px;pointer-events:none}
+.toast{
+ max-width:min(360px,calc(100vw - 32px));padding:12px 16px;
+ border:1px solid #E8C6D7;border-radius:13px;background:#FFFCFE;
+ color:var(--ink);box-shadow:0 10px 30px rgba(80,45,65,.16);
+ font-size:13px;font-weight:800;opacity:0;transform:translateY(8px);
+ transition:opacity .2s ease,transform .2s ease;
+}
+.toast.visible{opacity:1;transform:translateY(0)}
+.toast-success{border-left:4px solid #6D9D80}
+.toast-error{border-left:4px solid #B85E70}
+@media(max-width:600px){.toast-region{left:12px;right:12px;bottom:12px}.toast{max-width:none}}
+
+</style></head><body><dialog id="editDialog" class="editDialog"><form id="editForm" method="dialog"><h2 id="editDialogTitle" class="heading">Редактирование</h2><div id="editFields" class="editFields"></div><div class="editDialogActions"><button type="button" class="btn" id="editDialogCancel">ОТМЕНА</button><button type="submit" class="btn primary">СОХРАНИТЬ</button></div></form></dialog><dialog id="achievementDialog" class="achievement-dialog"><h2>Новое достижение!</h2><div class="achievement-pop-icon"><img id="achievementPopIcon" alt=""></div><strong id="achievementPopTitle"></strong><p id="achievementPopCondition"></p><button type="button" class="btn primary" id="achievementClose">УРА!</button></dialog><main class="shell"><div class="window"><div class="content"><div class="hero" id="profileHeader"><div class="heroHint" id="headerHint">ТВОЯ ШАПКА ПРОФИЛЯ ♡<br><small>добавь любимую картинку</small></div><div class="headerTools"><label class="btn small" for="headerFile">＋ СОЗДАТЬ ШАПКУ</label><input id="headerFile" type="file" accept="image/*" class="hidden"><button type="button" id="headerLock" class="headerLock hidden" title="Зафиксировать положение обложки" aria-label="Зафиксировать положение обложки">✓</button></div></div>
+<div class="brandrow"><div class="row"><button class="btn small" id="saveData" title="Скачать резервную копию">↓ СОХРАНИТЬ</button><button class="btn small" id="loadData" title="Восстановить из копии">↑ ЗАГРУЗИТЬ</button><input id="backupFile" type="file" accept="application/json,.json" class="hidden"><div class="xp">✦ <b id="balance">0</b> XP</div></div></div><div class="savingsBar" id="savingsBar"><div><div class="goalTitle">♡ НА ЧТО КОПЛЮ</div><div id="savingsProgress" class="goalMeta">Цель пока не выбрана.</div></div><div class="goalActions"><select id="savingsReward" class="hidden" aria-label="Выбрать приз для накопления"></select><button class="btn small" id="editSavings">РЕДАКТИРОВАТЬ</button></div></div>
+<nav class="tabs"><button class="tab active" data-view="week">♡ НЕДЕЛЯ</button><button class="tab" data-view="bank">✧ БАНК ДЕЛ</button><button class="tab" data-view="rewards">♡ ПРИЗЫ</button><button class="tab" data-view="year">▦ ГОД</button><button class="tab" data-view="achievements">♡ ДОСТИЖЕНИЯ</button><button class="tab" data-view="settings">⚙ НАСТРОЙКИ</button></nav>
+<section id="weekView">
+<section class="profile"><div class="avatarWrap"><img id="profileAvatar" class="avatar hidden" alt="Аватар"><div id="avatarPlaceholder" class="avatar avatarPlaceholder">🐱</div><label class="btn small" for="avatarFile">＋ АВАТАР</label><input id="avatarFile" type="file" accept="image/*" class="hidden"></div><div class="profileInfo"><div class="profileEdit"><div class="profileName" id="profilePreviewName">Нонейм</div><button class="btn small editQuiet" id="editProfileName">редактировать</button><span class="catNote">♡ мяу!</span></div><div class="profileEdit" style="margin-top:12px"><div class="muted" id="profileBioPreview">Пока здесь ничего нет ♡</div><button class="btn small editQuiet" id="editProfileBio">редактировать</button></div></div></section>
+<div class="panel"><div class="between"><div><h2 class="heading">МОЯ НЕДЕЛЯ</h2><div class="muted" id="weekRange"></div></div><div class="weeknav"><button class="btn small" id="prevWeek">◀</button><button class="btn small" id="nextWeek">▶</button></div></div><div class="days" id="weekDays"></div><div class="between"><h2 class="heading" id="dateTitle">СЕГОДНЯ</h2><span class="pill" id="dateXp">0 XP</span></div><div id="daySummary" class="day-summary" aria-live="polite"></div><div id="taskList"></div><div class="formrow"><input class="input" id="taskName" placeholder="Новое дело..."><input class="input" id="taskPoints" type="number" min="0" value="10" title="XP"><button class="btn primary" id="addTask">＋ ДОБАВИТЬ</button></div><div class="muted">Укажи XP за дело. Баллы начислятся после выполнения.</div></div>
+<div class="stats"><div class="stat"><b id="earned">0</b><span>XP заработано</span></div><div class="stat"><b id="spent">0</b><span>XP потрачено</span></div><div class="stat"><b id="done">0</b><span>дел выполнено</span></div></div>
+</section>
+<section id="bankView" class="hidden"><div class="bankGrid"><div class="panel"><h2 class="heading">БАНК ДЕЛ</h2><div class="muted">Идеи на будущее. Разложи их по своим категориям.</div><div class="formrow"><input class="input" id="bankName" placeholder="Название дела..."><input class="input" id="bankXP" type="number" min="0" value="10"><button class="btn primary" id="bankAdd">＋</button></div><div class="row" style="margin-top:8px"><select id="bankCategory" aria-label="Категория новой задачи"></select></div><div class="bankTools"><input class="input" id="bankSearch" type="search" placeholder="Поиск по названию..." aria-label="Поиск дел"><select id="bankFilter" aria-label="Фильтр по категориям"></select><select id="bankSort" aria-label="Сортировка дел"><option value="default">Сначала добавленные</option><option value="title">По алфавиту</option><option value="xp-high">Сначала больше XP</option><option value="xp-low">Сначала меньше XP</option></select></div><div id="bankItems"></div><div id="bankPager" class="pager"></div></div><div class="panel"><h2 class="heading">КАТЕГОРИИ</h2><div class="muted">Создавай свои разделы и используй их для сортировки банка дел.</div><div class="row" style="margin:12px 0"><input class="input" id="newCategoryName" placeholder="Название категории..."><button class="btn primary" id="addCategory">＋</button></div><div id="categoryItems"></div><p class="muted">XP у каждого дела настраивается отдельно.</p></div></div></section><section id="rewardsView" class="hidden"><div class="grid2"><div class="panel"><div class="between"><div><h2 class="heading">МАГАЗИН ПРИЗОВ</h2><div class="muted">Покупай маленькие радости за накопленные XP.</div></div><span class="pill" id="rewardBalance">0 XP доступно</span></div><div id="rewardItems" class="reward-grid"></div><div id="rewardPager" class="pager"></div></div><div class="panel"><h2 class="heading">СОЗДАТЬ ПРИЗ</h2><input class="input" id="rewardName" placeholder="Например, новая книга"><input class="input" id="rewardCost" type="number" min="1" value="100" style="margin:9px 0" placeholder="Стоимость в XP"><input class="input" id="rewardRub" type="number" min="0" step="1" placeholder="Стоимость в рублях (необязательно)" style="margin:0 0 9px"><button class="btn primary" id="rewardAdd">＋ СОЗДАТЬ ПРИЗ</button><div class="muted" style="margin-top:10px">При покупке стоимость вычитается из баланса XP.</div><h2 class="heading" style="margin-top:18px">ИСТОРИЯ ПОКУПОК</h2><div id="purchaseHistory"></div></div></div></section>
+<section id="settingsView" class="hidden">
+<div class="panel"><h2 class="heading">СИНХРОНИЗАЦИЯ</h2><p class="muted">Облачная синхронизация появится на следующем этапе. Пока данные хранятся локально на этом устройстве. Используй резервную копию для переноса между устройствами.</p></div><div class="panel"><h2 class="heading">ЛОКАЛЬНЫЕ ДАННЫЕ И РЕЗЕРВНАЯ КОПИЯ</h2><p class="muted">Резервная копия хранится отдельно от приложения. Облачная синхронизация не заменяет файл резервной копии.</p><div class="row settings-actions"><button class="btn primary" id="localBackupExport">↓ СОХРАНИТЬ КОПИЮ</button><button class="btn" id="localBackupImport">↑ ВОССТАНОВИТЬ ИЗ ФАЙЛА</button></div></div><div class="panel"><h2 class="heading">ОФОРМЛЕНИЕ</h2><p class="muted">Текущая тема — временная основа интерфейса. Визуальную систему LIFE RPG будем обновлять отдельно.</p><div class="muted" style="margin-top:10px">♡ Возможность выбирать и настраивать дополнительные темы можно добавить отдельно.</div></div><div class="panel"><h2 class="heading">О ПРИЛОЖЕНИИ</h2><div class="about-row"><span>Название</span><b>LIFE RPG</b></div><div class="about-row"><span>Версия интерфейса</span><b>0.1.0 · перенос основы</b></div><div class="muted" style="margin-top:8px">Твои данные хранятся локально в LIFE RPG. Береги резервную копию перед восстановлением или заменой данных.</div></div></section><section id="yearView" class="hidden"><div class="panel"><div class="between"><div><h2 class="heading">КАЛЕНДАРЬ ГОДА</h2><div class="muted">Дополнительный обзор. Основная вкладка — неделя.</div></div><div class="weeknav"><button class="btn small" id="yearPrev">◀</button><b id="yearLabel"></b><button class="btn small" id="yearNext">▶</button></div></div><div class="stats year-stats" id="yearStats"></div><div class="monthgrid" id="months"></div></div></section>
+<section id="achievementsView" class="hidden"><div class="panel"><div class="achievement-summary"><div><h2 class="heading" style="margin-bottom:3px">МОЯ КОЛЛЕКЦИЯ</h2><div class="muted">Условия открыты, а кошачьи портреты ждут своего часа.</div></div><span class="pill" id="achievementCount">0 / 10 открыто</span></div><div class="achievement-grid" id="achievementGrid"></div></div></section><div class="footer">ฅ^•ﻌ•^ฅ　 MADE WITH LOVE & PIXELS　 ฅ^•ﻌ•^ฅ</div></div></div></main>
+<script src="./js/app.js" defer></script></body></html>
