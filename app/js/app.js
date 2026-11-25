@@ -13,6 +13,26 @@ function showToast(message,type='success'){const item=document.createElement('di
 function applyTheme(){document.body.dataset.theme='pink';let meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content='#ee83b2';}
 applyTheme();
 function totals(){let earned=0,done=0;Object.values(data.days).forEach(a=>a.forEach(t=>{if(t.done){earned+=+t.xp||0;done++}}));let spent=data.purchases.reduce((s,p)=>s+(p.cancelled?0:(+p.cost||0)),0);return{earned,spent,done,balance:earned-spent}}
+function renderDashboard(){
+ const d=parse(iso(today)),tasks=data.days[iso(today)]||[],done=tasks.filter(t=>t.done),earned=totals().earned;
+ const date=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+ $('todayDate').textContent=date.charAt(0).toUpperCase()+date.slice(1);
+ const level=Math.floor(earned/200)+1,progress=earned%200;
+ $('levelValue').textContent='Уровень '+level;
+ $('levelXp').textContent=progress+' / 200 XP';
+ $('levelFill').style.width=(progress/2)+'%';
+ const pct=tasks.length?Math.round(done.length/tasks.length*100):0;
+ $('dailyCount').textContent=done.length+' / '+tasks.length+' задач';
+ $('dailyFill').style.width=pct+'%';
+ $('dailyXp').textContent='+'+done.reduce((sum,t)=>sum+(+t.xp||0),0)+' XP';
+ $('questCount').textContent=Math.min(done.length,3)+' / 3';
+ $('questFill').style.width=(Math.min(done.length,3)/3*100)+'%';
+ $('petLevel').textContent=level;
+ $('moodOptions').querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mood===(data.mood||'good'))));
+}
+data.mood=data.mood||'good';
+$('moodOptions').querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{data.mood=b.dataset.mood;save();renderDashboard()});
+
 
 const ACHIEVEMENTS=[
 {id:'first_finish',title:'Первое мур-рр!',condition:'Выполни первое дело.',goal:1,progress:s=>s.done,icon:'first'},
@@ -219,7 +239,7 @@ function openEditDialog(title,fields,onSave){
  dialog.showModal();
  const first=container.querySelector('input,select');if(first)first.focus();
 }
-function render(){applyTheme();checkAchievements();renderProfile();renderWeek();renderBank();renderCategories();renderRewards();renderSavings();renderYear();renderAchievements();let t=totals();$('balance').textContent=t.balance;$('earned').textContent=t.earned;$('spent').textContent=t.spent;$('done').textContent=t.done}
+function render(){applyTheme();checkAchievements();renderDashboard();renderProfile();renderWeek();renderBank();renderCategories();renderRewards();renderSavings();renderYear();renderAchievements();let t=totals();$('balance').textContent=t.balance;$('earned').textContent=t.earned;$('spent').textContent=t.spent;$('done').textContent=t.done}
 
 render();
 $('localBackupExport').onclick=()=>$('saveData').click();
