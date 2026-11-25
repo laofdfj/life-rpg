@@ -344,7 +344,7 @@ html,body{min-height:100%;}body{margin:0;color:var(--ink);font-family:'Nunito','
   </nav>
   <div class="sidebar-bottom"><span class="online-dot"></span> Твой уютный уголок</div>
 </aside>
-<main class="workspace">
+<section class="workspace">
   <div class="topline">
     <div class="date-card"><span class="date-icon">▣</span><div><strong id="todayDate">Сегодня</strong><small>Отличный день для маленьких побед!</small></div><span class="date-star">✧</span></div>
     <div class="level-card"><span class="level-star">☆</span><div class="level-copy"><strong id="levelValue">Уровень 1</strong><div class="level-track"><i id="levelFill"></i></div><small id="levelXp">0 / 200 XP</small></div></div>
@@ -367,7 +367,7 @@ html,body{min-height:100%;}body{margin:0;color:var(--ink);font-family:'Nunito','
 <div class="panel"><h2 class="heading">СИНХРОНИЗАЦИЯ</h2><p class="muted">Облачная синхронизация появится на следующем этапе. Пока данные хранятся локально на этом устройстве. Используй резервную копию для переноса между устройствами.</p></div><div class="panel"><h2 class="heading">ЛОКАЛЬНЫЕ ДАННЫЕ И РЕЗЕРВНАЯ КОПИЯ</h2><p class="muted">Резервная копия хранится отдельно от приложения. Облачная синхронизация не заменяет файл резервной копии.</p><div class="row settings-actions"><button class="btn primary" id="localBackupExport">↓ СОХРАНИТЬ КОПИЮ</button><button class="btn" id="localBackupImport">↑ ВОССТАНОВИТЬ ИЗ ФАЙЛА</button></div></div><div class="panel"><h2 class="heading">ОФОРМЛЕНИЕ</h2><p class="muted">Текущая тема — временная основа интерфейса. Визуальную систему LIFE RPG будем обновлять отдельно.</p><div class="muted" style="margin-top:10px">♡ Возможность выбирать и настраивать дополнительные темы можно добавить отдельно.</div></div><div class="panel"><h2 class="heading">О ПРИЛОЖЕНИИ</h2><div class="about-row"><span>Название</span><b>LIFE RPG</b></div><div class="about-row"><span>Версия интерфейса</span><b>0.1.0 · перенос основы</b></div><div class="muted" style="margin-top:8px">Твои данные хранятся локально в LIFE RPG. Береги резервную копию перед восстановлением или заменой данных.</div></div></section>
     <div class="footer">ฅ^•ﻌ•^ฅ　 MADE WITH LOVE & PIXELS　 ฅ^•ﻌ•^ฅ</div>
   </div>
-</main>
+</section>
 <aside class="right-rail">
   <div class="wallet-stack">
     <div class="wallet-pill"><span>🪙</span><b id="coinsValue">0</b><small>монет</small><button type="button" aria-label="Монеты">＋</button></div>
@@ -376,7 +376,7 @@ html,body{min-height:100%;}body{margin:0;color:var(--ink);font-family:'Nunito','
   <section class="glass-card mood-card"><div class="rail-heading"><span>☻</span><b>Настроение сегодня</b><span class="help-dot">?</span></div><div class="mood-options" id="moodOptions"><button data-mood="great" aria-label="Отличное">😄</button><button data-mood="good" aria-label="Хорошее">🙂</button><button data-mood="okay" aria-label="Нормальное">😐</button><button data-mood="low" aria-label="Грустное">🙁</button><button data-mood="bad" aria-label="Плохое">😣</button></div></section>
   <section class="glass-card quest-card"><div class="rail-heading"><span>☆</span><b>Ежедневный квест</b><small>◷ сегодня</small></div><strong>Выполнить 3 задачи</strong><div class="quest-progress"><div class="quest-track"><i id="questFill"></i></div><b id="questCount">0 / 3</b><span>🎁 +30 XP</span></div></section>
   <section class="glass-card pet-card"><div class="pet-top"><span class="pet-paw">✿</span><b>Снежок ♀</b><small>Уровень <span id="petLevel">1</span></small></div><div class="pet-hearts">♡ ♡ ♡</div><div class="pet-message">Отличная работа! 💗</div><div class="pet-art" aria-hidden="true">🐈</div><div class="pet-caption">Твой верный компаньон</div></section>
-  <section class="glass-card mini-stats"><div class="mini-stat"><b id="earned">0</b><span>XP заработано</span></div><div class="mini-stat"><b id="spent">0</b><span>XP потрачено</span></div><div class="mini-stat"><b id="done">0</b><span>дел выполнено</span></div></section>
+  
   <div class="savingsBar" id="savingsBar"><div><div class="goalTitle">♡ НА ЧТО КОПЛЮ</div><div id="savingsProgress" class="goalMeta">Цель пока не выбрана.</div></div><div class="goalActions"><select id="savingsReward" class="hidden" aria-label="Выбрать приз для накопления"></select><button class="btn small" id="editSavings">РЕДАКТИРОВАТЬ</button></div></div>
 </aside>
 <div class="legacy-header hidden"><div class="hero" id="profileHeader"><div class="heroHint" id="headerHint">ТВОЯ ШАПКА ПРОФИЛЯ ♡<br><small>добавь любимую картинку</small></div><div class="headerTools"><label class="btn small" for="headerFile">＋ СОЗДАТЬ ШАПКУ</label><input id="headerFile" type="file" accept="image/*" class="hidden"><button type="button" id="headerLock" class="headerLock hidden" title="Зафиксировать положение обложки" aria-label="Зафиксировать положение обложки">✓</button></div></div></div>
