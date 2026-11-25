@@ -331,7 +331,7 @@ html,body{min-height:100%;}body{margin:0;color:var(--ink);font-family:'Nunito','
 /* Illustrated atmosphere and companion assets */
 body{
   background-color:#e9d8ed;
-  background-image:linear-gradient(180deg,rgba(244,230,245,.30),rgba(226,205,231,.42)),url("assets/room-scene.svg");
+  background-image:linear-gradient(180deg,rgba(244,230,245,.30),rgba(226,205,231,.42)),url("assets/room-background.png");
   background-position:center center;
   background-size:cover;
   background-attachment:fixed;
@@ -352,8 +352,8 @@ body{
 .pet-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
 .pet-hearts{color:#e68db5;text-shadow:0 2px 8px #fff}
 .brand-mark{position:relative}
-.brand-mark:after{content:"";position:absolute;right:5px;top:48px;width:112px;height:34px;background:url("assets/decor-stickers.svg") center/contain no-repeat;opacity:.82;pointer-events:none}
-.hero{background-image:linear-gradient(90deg,rgba(139,100,159,.16),rgba(236,177,204,.18)),url("assets/room-scene.svg");background-size:cover;background-position:center 42%}
+.brand-mark:after{content:"";position:absolute;right:5px;top:48px;width:112px;height:34px;background:none center/contain no-repeat;opacity:.82;pointer-events:none}
+.hero{background-image:linear-gradient(90deg,rgba(139,100,159,.16),rgba(236,177,204,.18)),url("assets/room-background.png");background-size:cover;background-position:center 42%}
 .heroTitle,.heroHint{text-shadow:0 2px 9px rgba(70,43,91,.55)}
 @media(max-width:760px){
  body{background-attachment:scroll;background-position:center top}
@@ -411,7 +411,7 @@ body{
   </div>
   <section class="glass-card mood-card"><div class="rail-heading"><span>☻</span><b>Настроение сегодня</b><span class="help-dot">?</span></div><div class="mood-options" id="moodOptions"><button data-mood="great" aria-label="Отличное">😄</button><button data-mood="good" aria-label="Хорошее">🙂</button><button data-mood="okay" aria-label="Нормальное">😐</button><button data-mood="low" aria-label="Грустное">🙁</button><button data-mood="bad" aria-label="Плохое">😣</button></div></section>
   <section class="glass-card quest-card"><div class="rail-heading"><span>☆</span><b>Ежедневный квест</b><small>◷ сегодня</small></div><strong>Выполнить 3 задачи</strong><div class="quest-progress"><div class="quest-track"><i id="questFill"></i></div><b id="questCount">0 / 3</b><span>🎁 +30 XP</span></div></section>
-  <section class="glass-card pet-card"><div class="pet-top"><span class="pet-paw">✿</span><b>Снежок ♀</b><small>Уровень <span id="petLevel">1</span></small></div><div class="pet-hearts">♡ ♡ ♡</div><div class="pet-message">Отличная работа! 💗</div><div class="pet-art" aria-hidden="true"><img src="assets/snow-cat.svg" alt=""></div><div class="pet-caption">Твой верный компаньон</div></section>
+  <section class="glass-card pet-card"><div class="pet-top"><span class="pet-paw">✿</span><b>Снежок ♀</b><small>Уровень <span id="petLevel">1</span></small></div><div class="pet-hearts">♡ ♡ ♡</div><div class="pet-message">Отличная работа! 💗</div><div class="pet-art" aria-hidden="true"><img src="assets/snow-cat-original.png" alt=""></div><div class="pet-caption">Твой верный компаньон</div></section>
   
   <div class="savingsBar" id="savingsBar"><div><div class="goalTitle">♡ НА ЧТО КОПЛЮ</div><div id="savingsProgress" class="goalMeta">Цель пока не выбрана.</div></div><div class="goalActions"><select id="savingsReward" class="hidden" aria-label="Выбрать приз для накопления"></select><button class="btn small" id="editSavings">РЕДАКТИРОВАТЬ</button></div></div>
 </aside>
