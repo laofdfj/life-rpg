@@ -1,0 +1,52 @@
+{
+  "name": "life-rpg",
+  "version": "0.1.0",
+  "description": "LIFE RPG — a personal life-planning game",
+  "main": "main.cjs",
+  "author": "LIFE RPG",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --publish never",
+    "android:init": "cap add android",
+    "android:prepare": "cap sync android"
+  },
+  "devDependencies": {
+    "electron": "^34.3.3",
+    "electron-builder": "^26.0.12",
+    "@capacitor/cli": "^7.4.3"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/android": "^7.4.3"
+  },
+  "build": {
+    "appId": "com.liferpg.app",
+    "productName": "LIFE RPG",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "app/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LIFE RPG"
+    }
+  }
+}
