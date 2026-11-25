@@ -347,7 +347,7 @@ html,body{min-height:100%;}body{margin:0;color:var(--ink);font-family:'Nunito','
 <section class="workspace">
   <div class="topline">
     <div class="date-card"><span class="date-icon">▣</span><div><strong id="todayDate">Сегодня</strong><small>Отличный день для маленьких побед!</small></div><span class="date-star">✧</span></div>
-    <div class="level-card"><span class="level-star">☆</span><div class="level-copy"><strong id="levelValue">Уровень 1</strong><div class="level-track"><i id="levelFill"></i></div><small id="levelXp">0 / 200 XP</small></div></div>
+    <div class="level-card"><span class="level-star">☆</span><div class="level-copy"><strong id="levelValue">Уровень 1</strong><div class="level-track"><i id="levelFill"></i></div><small id="levelXp">0 / 200 XP</small><small>Баланс: <b id="balance">0</b> XP</small></div></div>
   </div>
   <div class="daily-progress-card"><span class="progress-star">☆</span><strong>Прогресс дня</strong><div class="daily-track"><i id="dailyFill"></i></div><b id="dailyCount">0 / 0 задач</b><span class="daily-bonus">🎁 <b id="dailyXp">+0 XP</b></span></div>
   <div class="content">
@@ -379,5 +379,5 @@ html,body{min-height:100%;}body{margin:0;color:var(--ink);font-family:'Nunito','
   
   <div class="savingsBar" id="savingsBar"><div><div class="goalTitle">♡ НА ЧТО КОПЛЮ</div><div id="savingsProgress" class="goalMeta">Цель пока не выбрана.</div></div><div class="goalActions"><select id="savingsReward" class="hidden" aria-label="Выбрать приз для накопления"></select><button class="btn small" id="editSavings">РЕДАКТИРОВАТЬ</button></div></div>
 </aside>
-<div class="legacy-header hidden"><div class="hero" id="profileHeader"><div class="heroHint" id="headerHint">ТВОЯ ШАПКА ПРОФИЛЯ ♡<br><small>добавь любимую картинку</small></div><div class="headerTools"><label class="btn small" for="headerFile">＋ СОЗДАТЬ ШАПКУ</label><input id="headerFile" type="file" accept="image/*" class="hidden"><button type="button" id="headerLock" class="headerLock hidden" title="Зафиксировать положение обложки" aria-label="Зафиксировать положение обложки">✓</button></div></div></div>
+<div class="legacy-header hidden"><button id="saveData" type="button"></button><button id="loadData" type="button"></button><input id="backupFile" type="file" accept="application/json,.json"><<div class="hero" id="profileHeader"><div class="heroHint" id="headerHint">ТВОЯ ШАПКА ПРОФИЛЯ ♡<br><small>добавь любимую картинку</small></div><div class="headerTools"><label class="btn small" for="headerFile">＋ СОЗДАТЬ ШАПКУ</label><input id="headerFile" type="file" accept="image/*" class="hidden"><button type="button" id="headerLock" class="headerLock hidden" title="Зафиксировать положение обложки" aria-label="Зафиксировать положение обложки">✓</button></div></div></div>
 </div></div></main></body></html>
