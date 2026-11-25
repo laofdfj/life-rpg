@@ -2,6 +2,12 @@ name: Build LIFE RPG for Windows
 
 on:
   workflow_dispatch:
+    inputs:
+      upload_artifacts:
+        description: Upload the installer as a short-lived workflow artifact
+        required: false
+        type: boolean
+        default: true
   pull_request:
     branches: [main]
     paths:
@@ -24,17 +30,20 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Install dependencies
         run: npm install
       - name: Build installer
         run: npm run dist:win
-      - name: Upload installer
-        uses: actions/upload-artifact@v4
+      - name: Upload installer (manual runs only)
+        if: github.event_name == 'workflow_dispatch' && inputs.upload_artifacts
+        continue-on-error: true
+        uses: actions/upload-artifact@v5
         with:
           name: LIFE-RPG-Windows-Installer
           path: release/*.exe
           if-no-files-found: error
+          retention-days: 3
