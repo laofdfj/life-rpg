@@ -65,7 +65,7 @@ function renderAchievements(){
  $('achievementGrid').innerHTML=ACHIEVEMENTS.map(a=>{
   const record=data.achievements?.[a.id],isOpen=!!record,raw=Math.max(0,a.progress(stats)),progress=Math.min(a.goal,raw),pct=Math.round(progress/a.goal*100);
   const meta=isOpen?'Открыто '+new Date(record.unlockedAt||Date.now()).toLocaleDateString('ru-RU'):a.id==='savings_goal'?stats.savingsLabel:Math.floor(progress)+' / '+a.goal;
-  const catIndex=ACHIEVEMENTS.indexOf(a)%8+1;const artSrc=isOpen?iconData(a.icon):'./assets/achievements/cat-'+String(catIndex).padStart(2,'0')+'.svg';return '<article class="achievement-card '+(isOpen?'unlocked':'locked')+'"><div class="achievement-art"><img src="'+artSrc+'" alt="'+(isOpen?'Открытая кошачья иллюстрация':'Силуэт закрытого достижения')+'"></div><div class="achievement-name">'+esc(a.title)+'</div><div class="achievement-condition">'+esc(a.condition)+'</div>'+(isOpen?'<div class="achievement-meta">'+meta+'</div>':'<div class="achievement-track"><span style="width:'+pct+'%"></span></div><div class="achievement-meta">'+meta+'</div>')+'</article>';
+  const catIndex=ACHIEVEMENTS.indexOf(a)%8+1;const artSrc=isOpen?iconData(a.icon):'./assets/achievements/locked.svg';return '<article class="achievement-card '+(isOpen?'unlocked':'locked')+'"><div class="achievement-art"><img src="'+artSrc+'" alt="'+(isOpen?'Открытая кошачья иллюстрация':'Силуэт закрытого достижения')+'"></div><div class="achievement-name">'+esc(a.title)+'</div><div class="achievement-condition">'+esc(a.condition)+'</div>'+(isOpen?'<div class="achievement-meta">'+meta+'</div>':'<div class="achievement-track"><span style="width:'+pct+'%"></span></div><div class="achievement-meta">'+meta+'</div>')+'</article>';
  }).join('');
 }
 
