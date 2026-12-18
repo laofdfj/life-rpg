@@ -1,1 +1,15 @@
-{"name":"LIFE RPG — Планер","short_name":"LIFE RPG","start_url":"./","display":"standalone","background_color":"#f4eaff","theme_color":"#f4eaff","lang":"ru","description":"Уютный планер маленьких шагов."}
+{
+  "name": "LIFE RPG — Планер",
+  "short_name": "LIFE RPG",
+  "description": "Уютный игровой планер маленьких шагов.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4eaff",
+  "theme_color": "#f4eaff",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
