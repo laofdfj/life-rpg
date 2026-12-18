@@ -1,32 +1,23 @@
 # LIFE RPG
 
-Standalone life-planning game for Windows, Android and the web.
+Новая версия приложения, построенная с чистого листа по визуальному референсу: пастельный kawaii-интерфейс, левый профиль персонажа, центральная доска ежедневных дел и цель накопления в верхней панели.
 
-## Current status
-Phase 1 migrates selected working code from the separate Gothic Planner repository. Gothic Planner is not modified.
+## Запуск
+- В браузере: откройте `app/index.html`.
+- Desktop: `npm install`, затем `npm start`.
+- Windows installer: `npm run dist:win`.
+- Android: `npm install`, `npx cap add android`, `npx cap sync android`.
 
-- Weekly planning, dated tasks, task bank and categories
-- XP tracking, personal rewards and purchase history (legacy economy, to be redesigned)
-- Achievements and year overview
-- Editable profile avatar and cover image
-- Local persistence and JSON backup/restore
-- PWA shell, Electron desktop wrapper and Capacitor Android wrapper
+## Текущие функции
+- Ежедневный чек-лист, добавление и отметка задач, XP, уровни и монеты.
+- Персонаж, имя, цель накопления и профиль.
+- Магазин желаний с покупкой предметов за игровые монеты.
+- Дневник: форматирование текста, списки, маркер, заголовки, наклейки, фотографии, обложка.
+- Быстрые заметки с переносом на страницу дневника.
+- Достижения, темы, звуковой сигнал, импорт и экспорт резервной копии.
+- Локальное сохранение в браузере.
 
-The current UI is a temporary functional baseline. Visual redesign and the new RPG economy are subsequent work.
+## Важные ограничения текущего MVP
+Данные хранятся локально в браузере / на устройстве. Облачная синхронизация, полноценный календарь с архивом задач по каждому дню, повторяющиеся расписания, полноценный визуальный редактор страниц и нарисованные художником игровые ассеты — следующие этапы. Иллюстрация персонажа пока заменена эмодзи-заглушкой, которую позже можно заменить авторским артом.
 
-## Run locally
-Requires Node.js 20+.
-```bash
-npm install
-npm start
-```
-Browser preview: serve the `app` directory over HTTP, e.g. `npx http-server app`.
-
-Windows installer: `npm run dist:win`
-
-Android: `npm run android:init` then `npm run android:prepare`.
-
-## Data
-LIFE RPG uses its own localStorage namespace: `life_rpg_v1`. It does not read or write Gothic Planner's localStorage key. Use Settings → Restore from file to import a Gothic Planner JSON backup. Keep a separate backup before importing.
-
-Cloud sync is disabled until a dedicated LIFE RPG backend is configured.
+Старый вариант сохранён в ветке `backup/pre-redesign-2026-12-18`.
